@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Health Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>HealthGuard AI</h1>
+            </div>
+            <p class="tagline">Personalized Healthcare Recommendations using Machine Learning</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <i class="fas fa-user-medical"></i>
+                    <h2>Donor Information</h2>
+                </div>
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-group">
+                        <label for="recency">
+                            <i class="fas fa-clock"></i> Recency (Months since last donation)
+                        </label>
+                        <input type="number" id="recency" name="Recency" min="0" max="100" placeholder="e.g., 2" required>
+                        <span class="hint">How many months ago was your last donation?</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="frequency">
+                            <i class="fas fa-hand-holding-water"></i> Frequency (Total donations)
+                        </label>
+                        <input type="number" id="frequency" name="Frequency" min="0" max="100" placeholder="e.g., 15" required>
+                        <span class="hint">Total number of blood donations you've made</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monetary">
+                            <i class="fas fa-tint"></i> Monetary (Blood donated in c.c.)
+                        </label>
+                        <input type="number" id="monetary" name="Monetary" min="0" max="10000" placeholder="e.g., 3750" required>
+                        <span class="hint">Total blood volume donated in cubic centimeters</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">
+                            <i class="fas fa-calendar-alt"></i> Time (Months since first donation)
+                        </label>
+                        <input type="number" id="time" name="Time" min="0" max="200" placeholder="e.g., 48" required>
+                        <span class="hint">How many months since your first donation?</span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-robot"></i> Get Prediction
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Prediction Results</h2>
+                </div>
+                
+                <div class="results-container">
+                    <!-- Prediction Card -->
+                    <div class="result-card prediction-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Prediction</h3>
+                        <p class="prediction-text" id="predictionText">-</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <p class="confidence-text">Confidence: <span id="confidenceText">-</span></p>
+                    </div>
+
+                    <!-- Recommendation Card -->
+                    <div class="result-card recommendation-card">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Personalized Recommendation</h3>
+                        <p id="recommendationText">-</p>
+                    </div>
+
+                    <!-- Health Benefits Card -->
+                    <div class="result-card benefits-card">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Health Benefits</h3>
+                        <ul id="healthBenefits">
+                            <!-- Dynamically populated -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualizations Section -->
+            <section class="visualizations-section">
+                <div class="section-header">
+                    <i class="fas fa-chart-pie"></i>
+                    <h2>Data Visualizations</h2>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <img src="{{ url_for('static', filename='plots/recency_distribution.png') }}" alt="Recency Distribution" onerror="this.src='https://placehold.co/400x300?text=Recency+Distribution'">
+                        <h4>Recency Distribution</h4>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <img src="{{ url_for('static', filename='plots/frequency_monetary_scatter.png') }}" alt="Frequency vs Monetary" onerror="this.src='https://placehold.co/400x300?text=Frequency+vs+Monetary'">
+                        <h4>Frequency vs Monetary</h4>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <img src="{{ url_for('static', filename='plots/correlation_heatmap.png') }}" alt="Correlation Heatmap" onerror="this.src='https://placehold.co/400x300?text=Correlation+Heatmap'">
+                        <h4>Correlation Heatmap</h4>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <img src="{{ url_for('static', filename='plots/class_distribution_pie.png') }}" alt="Class Distribution" onerror="this.src='https://placehold.co/400x300?text=Class+Distribution'">
+                        <h4>Class Distribution</h4>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <img src="{{ url_for('static', filename='plots/features_by_class_boxplot.png') }}" alt="Features by Class" onerror="this.src='https://placehold.co/400x300?text=Features+by+Class'">
+                        <h4>Features by Class</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="section-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>About This System</h2>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Machine Learning</h3>
+                        <p>Random Forest Classifier with 76% accuracy</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Data Driven</h3>
+                        <p>Based on blood donation records analysis</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Personalized</h3>
+                        <p>Tailored recommendations for each donor</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Personalized Health Recommendations | ML Project</p>
+            <p class="disclaimer">This is an educational project. Consult healthcare professionals for medical advice.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner">
+            <div class="spinner-circle"></div>
+            <p>Analyzing your data...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
